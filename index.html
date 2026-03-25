@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Flip</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="title-block">
+    <h1>MEM<span>FLIP</span></h1>
+    <p>Memory Card Game</p>
+  </div>
+</header>
+
+<div class="stats-row">
+  <div class="stat-box">
+    <div class="label">Moves</div>
+    <div class="value" id="moves">0</div>
+  </div>
+  <div class="stat-box">
+    <div class="label">Pairs</div>
+    <div class="value" id="pairs">0/0</div>
+  </div>
+  <div class="stat-box timer-box">
+    <div class="label">Time</div>
+    <div class="value" id="timer">0:00</div>
+  </div>
+  <div class="stat-box">
+    <div class="label">Best</div>
+    <div class="value" id="best-score">—</div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="diff-btn active" onclick="setDifficulty('easy')">Easy</button>
+  <button class="diff-btn" onclick="setDifficulty('medium')">Medium</button>
+  <button class="diff-btn" onclick="setDifficulty('hard')">Hard</button>
+  <button class="restart-btn" onclick="startGame()">↺ Restart</button>
+</div>
+
+<div class="grid-wrap">
+  <div id="game-grid"></div>
+</div>
+
+<div class="leaderboard">
+  <h2>// Leaderboard</h2>
+  <ul class="lb-list" id="lb-list">
+    <li style="justify-content:center; padding: 1rem 0;">No scores yet</li>
+  </ul>
+</div>
+
+<div id="win-overlay">
+  <p>Puzzle Solved</p>
+  <h2>YOU WIN!</h2>
+  <div class="win-stats">
+    <div class="win-stat"><div class="wlabel">Moves</div><div class="wval" id="win-moves">0</div></div>
+    <div class="win-stat"><div class="wlabel">Time</div><div class="wval" id="win-time">0:00</div></div>
+    <div class="win-stat"><div class="wlabel">Score</div><div class="wval" id="win-score">0</div></div>
+  </div>
+  <button onclick="startGame()">Play Again</button>
+</div>
+
+
+<script src="js/script.js"></script>
+</body>
+</html>

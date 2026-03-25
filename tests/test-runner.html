@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MemFlip — Test Runner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    body { padding: 2rem; background: #0a0a0f; color: #f0f0f5; font-family: 'Space Mono', monospace; }
+    h1 { font-family: 'Syne', sans-serif; color: #e63946; margin-bottom: 0.5rem; }
+    p  { color: #666680; font-size: 0.8rem; margin-bottom: 2rem; }
+    #results { margin-top: 2rem; }
+    .test-row { display: flex; gap: 1rem; align-items: flex-start; padding: 0.5rem 0; border-bottom: 1px solid #2a2a3a; font-size: 0.8rem; }
+    .badge { min-width: 60px; text-align: center; padding: 2px 8px; border-radius: 3px; font-size: 0.65rem; letter-spacing: 1px; }
+    .pass  { background: rgba(46,204,113,0.15); color: #2ecc71; border: 1px solid #2ecc71; }
+    .fail  { background: rgba(230,57,70,0.15);  color: #e63946; border: 1px solid #e63946; }
+    .desc  { flex: 1; }
+    .error { color: #f4a261; font-size: 0.7rem; margin-top: 2px; }
+    #summary { margin-top: 2rem; font-family: 'Syne', sans-serif; font-size: 1.2rem; }
+    #summary.all-pass { color: #2ecc71; }
+    #summary.has-fail { color: #e63946; }
+  </style>
+</head>
+<body>
+
+<!-- Hidden game DOM needed for tests -->
+<div style="display:none">
+  <div id="moves">0</div>
+  <div id="timer">0:00</div>
+  <div id="pairs">0/0</div>
+  <div id="best-score">—</div>
+  <div id="game-grid"></div>
+  <ul id="lb-list"></ul>
+  <div id="win-overlay"></div>
+  <div id="win-moves">0</div>
+  <div id="win-time">0:00</div>
+  <div id="win-score">0</div>
+</div>
+
+<h1>MemFlip — Test Runner</h1>
+<p>Open the browser console for full output. Results are also shown below.</p>
+<div id="results"></div>
+<div id="summary"></div>
+
+<script src="../js/script.js"></script>
+<script>
+  // Override test/assert to also render on page
+  const resultsEl = document.getElementById('results');
+  const summaryEl = document.getElementById('summary');
+  let passed = 0, failed = 0;
+
+  function test(description, fn) {
+    const row = document.createElement('div');
+    row.className = 'test-row';
+    try {
+      fn();
+      row.innerHTML = `<span class="badge pass">PASS</span><span class="desc">${description}</span>`;
+      passed++;
+    } catch (e) {
+      row.innerHTML = `<span class="badge fail">FAIL</span><div class="desc"><div>${description}</div><div class="error">→ ${e.message}</div></div>`;
+      failed++;
+    }
+    resultsEl.appendChild(row);
+  }
+
+  function assert(condition, message) {
+    if (!condition) throw new Error(message || 'Assertion failed');
+  }
+  function assertEqual(actual, expected, message) {
+    if (actual !== expected) throw new Error(message || `Expected "${expected}", got "${actual}"`);
+  }
+  function assertNotEqual(actual, unexpected, message) {
+    if (actual === unexpected) throw new Error(message || `Value should not be "${unexpected}"`);
+  }
+</script>
+<script src="test.js"></script>
+<script>
+  summaryEl.textContent = `${passed} passed, ${failed} failed out of ${passed + failed} tests`;
+  summaryEl.className = failed === 0 ? 'all-pass' : 'has-fail';
+</script>
+</body>
+</html>
